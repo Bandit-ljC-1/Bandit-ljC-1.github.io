@@ -1,0 +1,127 @@
+/* 外层霓虹容器 */
+body .aplayer {
+  background: rgba(8, 6, 18, 0.78) !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(160, 120, 255, 0.35) !important;
+  box-shadow: 0 0 18px rgba(140, 80, 255, 0.4), 0 0 32px rgba(80, 160, 255, 0.25) !important;
+  backdrop-filter: blur(12px) !important;
+  padding: 10px !important;
+  margin: 12px 0 !important;
+  position: relative !important;
+}
+body .aplayer::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 20px;
+  border: 1px solid rgba(130, 90, 255, 0.45);
+  box-shadow: 0 0 22px rgba(100, 140, 255, 0.35), 0 0 45px rgba(160, 80, 255, 0.22);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 左侧播放按钮方块 */
+body .aplayer .aplayer-pic {
+  background-color: #221738 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 16px rgba(168, 85, 247, 0.3), 0 0 12px #b27bff !important;
+}
+body .aplayer .aplayer-pic .aplayer-play {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: rgba(120, 60, 220, 0.2) !important;
+  border: 2px solid #b27bff !important;
+  box-shadow: 0 0 20px #a855f7, inset 0 0 12px #a855f7 !important;
+}
+body .aplayer .aplayer-pic .aplayer-play svg {
+  fill: #fff !important;
+  filter: drop-shadow(0 0 4px #fff) !important;
+}
+
+/* 1. 移除歌名下方贯穿横线（核心修复） */
+body .aplayer .aplayer-music {
+  border-bottom: none !important;
+  background: transparent !important;
+  margin-bottom: 8px !important;
+}
+body .aplayer .aplayer-title {
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+body .aplayer .aplayer-author {
+  color: #a69ccf !important;
+  font-size: 13px !important;
+  margin-left: 6px;
+}
+
+/* 2. 上层：播放进度粗轨道 */
+body .aplayer .aplayer-bar-wrap {
+  height: 5px !important;
+  background: rgba(255,255,255,0.12) !important;
+  border-radius: 99px;
+  margin: 6px 0 8px 0;
+}
+body .aplayer .aplayer-bar {
+  background: linear-gradient(90deg, #a855f7, #e879f9) !important;
+  box-shadow: 0 0 12px #a855f7 !important;
+  border-radius: 99px;
+  height: 100%;
+}
+body .aplayer .aplayer-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff !important;
+  box-shadow: 0 0 10px #e1b8ff, 0 0 20px #e1b8ff !important;
+  top: -2px;
+}
+
+/* 3. 下层：纤细音量轨道 */
+body .aplayer .aplayer-volume-bar-wrap {
+  height: 2px !important;
+  background: rgba(255,255,255,0.12) !important;
+  border-radius: 99px;
+}
+body .aplayer .aplayer-volume-bar {
+  background: linear-gradient(90deg, #a855f7, #e879f9) !important;
+  border-radius: 99px;
+}
+body .aplayer .aplayer-volume-thumb {
+  width:6px !important;
+  height:6px !important;
+  background: #fff !important;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #e1b8ff !important;
+}
+
+/* 底部控制栏 */
+body .aplayer .aplayer-controls {
+  background: transparent !important;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+}
+body .aplayer .aplayer-time {
+  color: #bfb6ea !important;
+  font-size: 12px;
+}
+body .aplayer .aplayer-controls-group {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+body .aplayer .aplayer-controls svg {
+  fill: #bfb6ea !important;
+  filter: drop-shadow(0 0 3px #a855f7) !important;
+  width: 16px;
+  height: 16px;
+}
+body .aplayer .aplayer-icon-menu {
+  display: none !important;
+}
+
+[data-theme="dark"] body .aplayer {
+  background: rgba(5, 3, 15, 0.82) !important;
+}
